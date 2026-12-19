@@ -1,13 +1,19 @@
-
+#include "calculator.h"
 #include "diff_conf.h"
 #include "tree_dump.cpp"
 #include "tree_func.cpp"
 #include "tree_reader.cpp"
 #include "diff_func.cpp"
+#ifdef _WIN32
+#include "calculator_window.h"
+#endif
 
 FILE* log_file = NULL;
 
 int main(int argc, char* argv[]) {
+#ifdef _WIN32
+    if (argc == 1) return calculator::run();
+#endif
     if (argc < 2) return EXIT_FAILURE;
 
     log_file = fopen("log_file.html", "w");

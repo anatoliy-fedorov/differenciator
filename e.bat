@@ -1,2 +1,5 @@
-g++ diff_main.cpp -Wshadow -Wno-write-strings -Winit-self -Wredundant-decls -Wcast-align -Wundef -Wfloat-equal -Winline -Wunreachable-code -Wmissing-declarations -Wmissing-include-dirs -Wswitch-enum -Wswitch-default -Weffc++ -Wmain -Wextra -Wall -g -pipe -fexceptions -Wcast-qual -Wconversion -Wctor-dtor-privacy -Wempty-body -Wformat-security -Wformat=2 -Wignored-qualifiers -Wlogical-op -Wno-missing-field-initializers -Wnon-virtual-dtor -Woverloaded-virtual -Wpointer-arith -Wsign-promo -Wstack-usage=8192 -Wstrict-aliasing -Wstrict-null-sentinel -Wtype-limits -Werror=vla -D_DEBUG -D_EJUDGE_CLIENT_SIDE -lraylib -lopengl32 -lgdi32 -lwinmm -I"C:\msys64\ucrt64\include" -L"C:\msys64\ucrt64\lib" -lcgraph
-.\a.exe input.txt
+@echo off
+cd /d "%~dp0"
+g++ diff_main.cpp -Wshadow -Wno-write-strings -Winit-self -Wredundant-decls -Wcast-align -Wundef -Wfloat-equal -Winline -Wunreachable-code -Wmissing-declarations -Wmissing-include-dirs -Wswitch-enum -Wswitch-default -Weffc++ -Wmain -Wextra -Wall -g -pipe -fexceptions -Wcast-qual -Wconversion -Wctor-dtor-privacy -Wempty-body -Wformat-security -Wformat=2 -Wignored-qualifiers -Wlogical-op -Wno-missing-field-initializers -Wnon-virtual-dtor -Woverloaded-virtual -Wpointer-arith -Wsign-promo -Wstack-usage=8192 -Wstrict-aliasing -Wstrict-null-sentinel -Wtype-limits -Werror=vla -D_DEBUG -D_EJUDGE_CLIENT_SIDE -std=gnu++17 -lgdi32 -luser32 -I"C:\msys64\ucrt64\include" -L"C:\msys64\ucrt64\lib" -lcgraph
+if errorlevel 1 exit /b 1
+.\a.exe %*

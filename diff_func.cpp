@@ -74,7 +74,8 @@ double calculation_node(var_table* table, tree_node_t* node) {
     if (node->data.type == ED_NUM) return node->data.value.num;
     else if (node->data.type == ED_VAR) return get_var_value(table, node);
     else if (node->data.type == ED_OP) {
-        return get_result_operand(table, node);
+        double result = get_result_operand(table, node);
+        return isfinite(result) ? result : NAN;
     }
 
     return NAN;
@@ -96,11 +97,16 @@ double get_result_operand(var_table* table, tree_node_t* node) {
             return calculation_node(table, node->left) * calculation_node(table, node->right);
         case ED_DIV: {
             double denominator = calculation_node(table, node->right);
-            if (is_equal_double(denominator, 0) == 1) return NAN;
+            if (denominator == 0.0) return NAN;
             return calculation_node(table, node->left) / denominator;
         }
-        case ED_DEG:
-            return pow(calculation_node(table, node->left), calculation_node(table, node->right));
+        case ED_DEG: {
+            double base = calculation_node(table, node->left);
+            double exponent = calculation_node(table, node->right);
+            // pow(NAN, 0) and pow(1, NAN) would hide invalid subexpressions.
+            if (!isfinite(base) || !isfinite(exponent)) return NAN;
+            return pow(base, exponent);
+        }
         case ED_LOG:
             return log(calculation_node(table, node->left));
         case ED_SIN:
