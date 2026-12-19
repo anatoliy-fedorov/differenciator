@@ -61,7 +61,7 @@ void print_nodes_and_edges(tree_node_t* node, Agraph_t* graph, Agnode_t* prev_no
     agsafeset(graph_node, "label", make_html_tree_node(graph, node, color), "");
 
     if (prev_node) {
-        Agedge_t* edge = agedge(graph, prev_node, graph_node, NULL, 1);
+        agedge(graph, prev_node, graph_node, NULL, 1);
     }
 
     if (node->left) print_nodes_and_edges(node->left, graph, graph_node, node_to_find);

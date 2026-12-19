@@ -272,14 +272,11 @@ int is_num_equal(tree_node_t* node, double value);
 tree_node_t* get_node_after_delete_const(tree_node_t* node, operands op_type);
 
 const verify_result FILE_NULL = make_error_result(ET_FILE_NULL);
-const verify_result CALLOC_NULL = make_error_result(ET_CALLOC_NULL);
-const verify_result NO_ERRORS = {};
 
 const int FLAG_LEFT = 0;
 const int FLAG_RIGHT = 1;
 const size_t SIZE_OF_BUFFER = 500;
 const size_t MIN_SIZE = 50;
-const int32_t X_CODE = 1;
 extern FILE* log_file;
 const size_t SIZE_OF_OP_ARRAY = sizeof(operations) / sizeof(operations[0]);
 const size_t MAX_IMAGE_NAME_SIZE = 50;

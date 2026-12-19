@@ -137,7 +137,7 @@ errors_tree request_var_values(var_table* table) {
         printf("Введите значение %.*s: ", (int)var->var_name.len, var->var_name.str);
 
         double value = 0;
-        int scan_result = fscanf(input, "%lg", &value);
+        if (fscanf(input, "%lg", &value) != 1) return ET_ERROR_INPUT;
         var->var_value = value;
     }
 
@@ -180,6 +180,11 @@ void node_dump (tree_node_t* node, verify_result result) {
     fprintf(stream, "left [%p] right [%p]\n", node->left, node->right);
     fprintf(stream, "<pre><hr>\n");
     fflush(stream);
+}
+
+int is_equal_double(double a, double b) {
+    if (isnan(a) || isnan(b)) return -1;
+    return fabs(a - b) < EPSILON;
 }
 
 int is_equal (elem_t first_val, elem_t second_val) {

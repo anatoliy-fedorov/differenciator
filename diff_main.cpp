@@ -5,28 +5,21 @@
 #include "tree_reader.cpp"
 #include "diff_func.cpp"
 
-
 FILE* log_file = NULL;
 
 int main(int argc, char* argv[]) {
+    if (argc < 2) return EXIT_FAILURE;
+
     log_file = fopen("log_file.html", "w");
     system("mkdir images");
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     make_duplicate_file(argv[1]);
 
-    tree_t* tree = prev_reed_tree("input.txt");
-    //request_var_values(tree);
-
-   /* double result_calc = 0;
-    errors_tree error = start_calculation(tree, &result_calc);
-    if (error == ET_NO_ERRORS) printf("%lg", result_calc);
-*/
+    tree_t* tree = prev_reed_tree(argv[1]);
 
     tree_t diff_tree = {};
     start_differentiation(tree, &diff_tree, "tex_file.tex");
-
-
 
     print_picture(tree, NULL);
     return 0;

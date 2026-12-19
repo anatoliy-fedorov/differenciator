@@ -1,6 +1,6 @@
 #ifndef TREE_FUNC_CPP
 #define TREE_FUNC_CPP
-#include "tree.h"
+#include "diff_conf.h"
 
 tree_node_t* find_elem (tree_node_t* node, elem_t value) {
     assert(verify_node(node).count_errors == 0);
